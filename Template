@@ -1,0 +1,94 @@
+#include<bits/stdc++.h>
+#include<cassert>
+
+#define ll long long
+#define vec vector<int>
+#define nl cout<<"\n"
+#define yes cout<<"YES"<<"\n"
+#define no cout<<"NO"<<"\n"
+#define pii pair<int,int>
+
+using namespace std;
+
+
+// MOD must be prime for division to work
+template<ll MOD>
+class ModNum {
+    ll val;
+
+public:
+    ModNum (ll val_ = 0) : val(val_ % MOD) {}
+    operator ll() const { return val; }
+
+    ModNum pow (ll p) const {
+        ModNum res = 1;
+        for (ModNum base = val; p > 0; p >>= 1, base *= base)
+            if (p & 1ll)
+                res *= base;
+        return res;
+    }
+
+    ModNum inverse () const {
+        static_assert (MOD >= 2);
+        assert (val != 0);
+
+        return pow(MOD - 2);
+    }
+
+    ModNum operator+(const ModNum& other) const { return (val + other.val) % MOD; }
+    ModNum operator-(const ModNum& other) const { return (val + MOD - other.val) % MOD; }
+    ModNum operator*(const ModNum& other) const { return (val * other.val) % MOD; }
+    ModNum operator/(const ModNum& other) const { return (*this) * other.inverse(); }
+
+    ModNum& operator+=(const ModNum& other) { return *this = *this + other; }
+    ModNum& operator-=(const ModNum& other) { return *this = *this - other; }
+    ModNum& operator*=(const ModNum& other) { return *this = *this * other; }
+    ModNum& operator/=(const ModNum& other) { return *this = *this / other; }
+
+    bool operator==(const ModNum& other) const { return val == other.val; }
+
+
+    friend ModNum operator+(ll a, const ModNum& b) { return ModNum(a) + b; }
+    friend ModNum operator-(ll a, const ModNum& b) { return ModNum(a) - b; }
+    friend ModNum operator*(ll a, const ModNum& b) { return ModNum(a) * b; }
+    friend ModNum operator/(ll a, const ModNum& b) { return ModNum(a) / b; }
+
+    friend bool operator==(ll a, const ModNum& b) { return ModNum(a) == b; }
+
+    friend ostream& operator<<(ostream& os, const ModNum& num) { return os << num.val; }
+    friend istream& operator>>(istream& is, ModNum& num) { return is >> num.val; }
+};
+
+const int P = 7; // Set the Prime
+using mint = ModNum<P>;
+
+
+
+template<typename T>
+void pn(T value) {cout<<value<<"\n";}
+
+vector<int> input(int n)
+{
+    vector<int>v(n);
+    for(int i=0; i<n; i++) cin>>v[i];
+    return v;
+}
+
+template<typename T>
+void output(vector<T>&x) {for(T &p:x) cout<<p<<" ";nl;}
+
+void test()
+{
+    //Write your code here
+}
+
+int main()
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    int t=1; //cin>>t;
+    while(t--) test();
+
+    return 0;
+}
