@@ -1,0 +1,31 @@
+Binary Lifting
+struct BinaryLifting{
+vector<vector<int>> up;
+vector<int> depth;
+int LOG, MAXN;
+BinaryLifting(int n){
+MAXN = n + 5;
+LOG = log2(n) + 2;
+up.resize(MAXN, vector<int>(LOG, 0));
+depth.resize(MAXN, 0);
+}
+void dfs(int node, int prt, auto &adj){
+up[node][0] = prt;
+for(int j = 1; j < LOG; j++){
+up[node][j] = up[up[node][j - 1]][j - 1];
+}
+for(int nxt : adj[node]){
+if(nxt == prt)continue;
+depth[nxt] = depth[node] + 1;
+dfs(nxt, node, adj);
+}
+}
+int kthAncestor(int node, int k){
+for(int j = 0; j < LOG; j++){
+if(k & (1 << j)){
+node = up[node][j];
+if(node == 0) return -1;
+}
+}
+return node;
+}
